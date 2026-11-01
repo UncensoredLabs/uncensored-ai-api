@@ -1,0 +1,26 @@
+# Streaming responses
+
+Send `stream: true` to `POST https://uncensoredlabs.dev/v1/chat/completions`. The connection returns server-sent events (SSE). Text arrives through `choices[].delta.content`; the first event is not necessarily the first visible text token. Models can spend time reasoning or waiting upstream.
+
+Use [stream.py](../examples/stream.py) or [stream.ts](../examples/stream.ts). Both disable automatic retries, display text as it arrives and request usage with `stream_options: {"include_usage": true}`. A usage-only event can have an empty `choices` array.
+
+## cURL
+
+```bash
+curl --no-buffer --fail-with-body https://uncensoredlabs.dev/v1/chat/completions \
+  -H "Authorization: Bearer $UNCENSOREDLABS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"deepseek-v4.1-flash-1017-abliterated","messages":[{"role":"user","content":"Explain how a security patch can fix the symptom but miss the root cause."}],"stream":true,"stream_options":{"include_usage":true},"max_tokens":1024}'
+```
+
+The normal wire format is `data: {JSON}` followed by a blank line, ending with `data: [DONE]`. An SDK handles framing for you. A custom parser must handle events split across network chunks, multiple events in one chunk, empty choices, error objects and connection failures. Do not parse each network chunk as one JSON document.
+
+## Detect incomplete output
+
+- Inspect `finish_reason`: `length` means the output limit was reached; `tool_calls` means the application must handle the tools.
+- Catch errors while iterating, not only when opening the stream. HTTP 200 can precede a later streaming error.
+- Keep partial text when useful, but label it incomplete when generation fails.
+- Do not automatically replay a failed billable request. Check activity and [billing state](errors-and-billing.md).
+- The gateway has a ten-minute request deadline. That is a ceiling, not a promised response time.
+
+The examples print text; they do not execute tool calls. A tool-enabled app must validate arguments and explicitly authorize side effects before executing tools.

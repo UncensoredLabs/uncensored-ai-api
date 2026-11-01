@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+<title id="title">UncensoredLabs</title><desc id="desc">Direct access to uncensored models. OpenAI-compatible API and browser Chat.</desc>
+<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#292929"/></pattern></defs>
+<rect width="1280" height="360" fill="#080808"/><rect width="1280" height="360" fill="url(#dots)"/>
+<rect x="48" y="46" width="48" height="48" fill="#f1f0ed"/><text x="72" y="78" text-anchor="middle" fill="#080808" font-family="monospace" font-size="28">{ }</text>
+<text x="114" y="78" fill="#f1f0ed" font-family="Arial, sans-serif" font-size="25" font-weight="700">UNCENSOREDLABS</text>
+<text x="48" y="180" fill="#f1f0ed" font-family="Arial, sans-serif" font-size="58" letter-spacing="-2">Uncensored models. One API.</text>
+<text x="48" y="231" fill="#aaa9a5" font-family="Arial, sans-serif" font-size="24">DeepSeek + GLM · Streaming · Browser Chat</text>
+<path d="M48 284H1232" stroke="#333"/><text x="48" y="323" fill="#f1f0ed" font-family="monospace" font-size="20">uncensoredlabs.dev/v1</text><text x="1232" y="323" text-anchor="end" fill="#aaa9a5" font-family="Arial, sans-serif" font-size="18">Built in Switzerland</text>
+</svg>
