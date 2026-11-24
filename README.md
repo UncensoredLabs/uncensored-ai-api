@@ -2,9 +2,9 @@
 
 # Uncensored AI API — UncensoredLabs
 
-Access uncensored and abliterated **DeepSeek and GLM text models** through one OpenAI-compatible API, or use them directly in browser Chat. Keep your client, change the base URL, and choose a model.
+Access uncensored, abliterated, and standard **DeepSeek, GLM, Kimi, and MiniMax models** through one OpenAI-compatible API, or use them directly in browser Chat. Keep your client, change the base URL, and choose a model.
 
-[Get started](https://uncensoredlabs.dev/signup?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api) · [Models and pricing](https://uncensoredlabs.dev/models?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api) · [Browser Chat](https://uncensoredlabs.dev/dashboard/chat?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api) · [Documentation](https://uncensoredlabs.dev/docs?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api)
+[Get started](https://uncensoredlabs.dev/signup?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api) · [Models](https://uncensoredlabs.dev/models?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api) · [Pricing](https://uncensoredlabs.dev/pricing?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api) · [Browser Chat](https://uncensoredlabs.dev/dashboard/chat?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api) · [Documentation](https://uncensoredlabs.dev/docs?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api)
 
 Built in Switzerland. This is the official public repository for **guides, configuration examples and API samples**. The hosted platform's implementation is not included.
 
@@ -28,18 +28,22 @@ Eligible new accounts receive **$0.10 in trial credits**; repeat-trial signals c
 
 ## Models
 
-Snapshot checked **November 1, 2026** against the [public API catalog](https://uncensoredlabs.dev/v1/models). USD per **one million tokens**, before any active plan discount. Context is 1,000,000 tokens for every model below; input and output must fit the provider's context accounting.
+Snapshot checked **November 24, 2026** against the [public API catalog](https://uncensoredlabs.dev/v1/models). USD per **one million tokens**, before any active plan discount. Context is **1,048,576 tokens** for every model below; input and output must fit the provider's context accounting.
 
-| Exact API model ID | Input | Cached input | Output | Maximum output |
-| --- | ---: | ---: | ---: | ---: |
-| `deepseek-v4-pro-uncensored` | $0.50 | $0.10 | $0.50 | 65,536 |
-| `deepseek-v4.1-flash-1017-abliterated` | $0.30 | $0.12 | $0.30 | 65,536 |
-| `deepseek-v4.1-flash-abliterated` | $0.30 | $0.10 | $0.30 | 65,536 |
-| `deepseek-v4.1-flash-abliterated-fast` | $1.40 | $0.32 | $1.40 | 65,536 |
-| `glm-5.3-abliterated` | $1.40 | $0.40 | $1.40 | 130,000 |
-| `glm-5.3-uncensored` | $0.35 | $0.10 | $0.35 | 65,536 |
+| Exact API model ID | Classification | Input | Cached input | Output | Maximum output | Capabilities |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| `deepseek-v4.1-flash-fast` | Standard | $0.01 | $0.002 | $0.08 | 262,144 | Text, streaming, tools, images |
+| `minimax-m3.1-flash` | Standard | $0.02 | $0.002 | $0.08 | 512,000 | Text, streaming, tools, images |
+| `deepseek-v4.1-flash-1017-abliterated` | Abliterated | $0.12 | $0.019 | $0.45 | 131,072 | Text, streaming, tools, images |
+| `deepseek-v4.1-flash-abliterated-fast` | Abliterated | $0.12 | $0.025 | $0.45 | 65,536 | Text, streaming, tools |
+| `glm-5.3-flash-abliterated` | Abliterated | $0.12 | $0.025 | $0.50 | 131,072 | Text, streaming, tools, images |
+| `kimi-k3.1-pro` | Standard | $0.25 | $0.15 | $2.50 | 131,072 | Text, streaming, tools, images |
+| `glm-5.3-uncensored` | Uncensored (legacy) | $0.35 | $0.10 | $0.35 | 131,072 | Text, streaming, tools |
+| `deepseek-v4-pro-uncensored` | Uncensored (legacy) | $0.50 | $0.10 | $0.50 | 65,536 | Text, streaming, tools |
+| `glm-5.3-abliterated` | Abliterated | $1.00 | $0.15 | $2.00 | 131,072 | Text, streaming, tools |
+| `kimi-k3.1-pro-abliterated` | Abliterated | $2.50 | $0.25 | $5.00 | 131,072 | Text, streaming, tools, images |
 
-All six catalog entries support text, streaming and function tools. **Catalog inclusion does not mean a model is currently healthy.** See [model details and performance](docs/models.md) for live links and measurement limitations. Rates and availability can change; the live catalog takes precedence.
+All ten catalog entries support text, streaming and function tools; six also accept image inputs. **Catalog inclusion does not mean a model is currently healthy.** See [model details and performance](docs/models.md) and the [pricing page](https://uncensoredlabs.dev/pricing?utm_source=github&utm_medium=repository&utm_campaign=uncensored-ai-api) for live links and measurement limitations. Rates and availability can change; the live catalog takes precedence.
 
 ## What to build
 
@@ -49,7 +53,7 @@ All six catalog entries support text, streaming and function tools. **Catalog in
 - **Creative work:** explore difficult themes and unconventional characters with models designed for fewer refusals.
 - **Trust and safety:** create labeled evaluation cases and analyze moderation failure modes.
 
-“Abliterated” describes models whose weights have been modified to reduce refusal behavior. It does not promise a correct answer or no refusals on every prompt. UncensoredLabs is an independent service, not affiliated with OpenAI, DeepSeek or Zhipu AI.
+“Abliterated” describes models whose weights have been modified to reduce refusal behavior. It does not promise a correct answer or no refusals on every prompt. UncensoredLabs is an independent service, not affiliated with OpenAI, DeepSeek, Zhipu AI, Moonshot or MiniMax.
 
 ## Guides and examples
 
