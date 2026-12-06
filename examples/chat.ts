@@ -20,6 +20,7 @@ try {
 } catch (error) {
   if (!(error instanceof OpenAI.APIError)) throw error;
   console.error('HTTP status:', error.status);
+  console.error('Diagnostic ID:', error.headers?.get('x-diagnostic-id'));
   console.error('Error:', error.error);
   console.error('Retry-After:', error.headers?.get('retry-after'));
   process.exitCode = 1;

@@ -20,6 +20,7 @@ try:
         print("Usage:", response.usage.model_dump())
 except APIStatusError as error:
     print("HTTP status:", error.status_code)
+    print("Diagnostic ID:", error.response.headers.get("x-diagnostic-id"))
     print("Error:", error.body)
     print("Retry-After:", error.response.headers.get("retry-after"))
     raise SystemExit(1) from None
