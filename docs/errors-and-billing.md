@@ -1,34 +1,32 @@
 # Errors, reservations and retries
 
-Errors before streaming use an `error` object with `message`, `type` and `code`. Read `code` as well as the HTTP status. Messages are explanations, not a stable schema to match against.
+Errors before streaming use an `error` object with `message`, `type`, `code`, and `diagnostic_id` (also returned in the `X-Diagnostic-ID` response header). Read `code` as well as the HTTP status. Messages are explanations, not a stable schema to match against.
 
 | HTTP status | Common cause | Next step |
 | --- | --- | --- |
-| 400 | Invalid field, protocol, capability or output limit | Correct the request; do not retry unchanged |
-| 401 | Missing or invalid application API key | Check the key and Authorization header |
-| 402 | Available credit or key spending cap is insufficient | Check balance, holds and key cap; lower the output budget if appropriate |
-| 403 | Permission or model restriction; trial identity proof required | Check access; complete verification in Settings when requested |
-| 404 | Unsupported endpoint or unknown model | Check `/v1` and exact catalog ID |
-| 409 | Conflicting request/accounting state | Inspect activity before submitting another request |
-| 413 | Request body exceeds the size ceiling | Reduce the serialized request (current ceiling: 4 MiB) |
+| 400 | Invalid field, protocol, capability, output limit, or model image count limit (e.g. >10 images on Kimi) | Correct the request (`param` shows the failing field); do not retry unchanged (`credit_reserved: false`) |
+| 401 | Missing or invalid application API key | Check the key and `Authorization` / `x-api-key` header |
+| 402 | Available credit or key spending cap is insufficient | Check balance, holds, and key cap via `/v1/key` or the dashboard; lower `max_tokens` or top up |
+| 403 | Permission or model allowlist restriction; trial verification required | Check access; complete verification in Settings when requested |
+| 404 | Unsupported endpoint or unknown model | Check `/v1` route and exact catalog ID from `/v1/models` |
+| 409 | Conflicting idempotency key or accounting state | Inspect activity before submitting another request |
+| 413 | Request body exceeds the size ceiling | Reduce the serialized request (API ceiling: **90 MiB**; browser Chat ceiling: **8 MiB**; **5 MB** per inline image) |
 | 429 | Gateway account/key rate or concurrency limit | Honor `Retry-After` and reduce parallelism |
-| 5xx | Provider failure, provider rate limit, timeout or gateway error | Inspect the code, retry guidance and activity; do not replay blindly |
+| 5xx | Upstream provider failure, `model_temporarily_unavailable` (provider rate limit/outage), timeout, or gateway error | Inspect `code`, `diagnostic_id`, retry guidance, and account activity; do not replay blindly |
 
-An `upstream_rate_limited` error means the inference provider is rate limited; it can be surfaced as 503. That differs from gateway 429 limits. Retry guidance can include `Retry-After` and `X-Should-Retry`. The examples disable SDK automatic retries to keep this decision explicit.
+A `model_temporarily_unavailable` error (HTTP `502` or `503`) indicates upstream provider throttling or a temporary outage; that differs from gateway `429` account limits. Retry guidance can include `Retry-After` and `X-Should-Retry`. The examples disable SDK automatic retries to keep this decision explicit.
 
 After a stream has started, HTTP status cannot describe a later failure. Catch errors throughout stream iteration and preserve incomplete-output state. Partial output does not prove successful settlement.
 
 ## How credit works
 
-- Top up a prepaid balance; custom purchases start at $3.
-- A request reserves enough credit for its output budget and the applicable conservative input bound before it is sent upstream.
-- Verified usage determines the final charge; unused reservation is released.
-- Some models reserve against their full context window. A $0.10 balance therefore does not cover every model/request even with a short prompt. The Flash 1017 model used in these examples supports request-sized input reservations.
-- Key spending caps and active plan discounts are separate from wallet balance. Check them in the dashboard.
-- Eligible new trial gifts are subject to repeat-trial checks. A verification request does not remove purchased credit or ban the account.
+- **Trial credit:** Eligible new accounts receive **$0.10 in non-expiring trial credit**; repeat-trial signals can require verification. A verification request does not remove purchased credit or ban the account.
+- **Top-ups & packages:** Pay-as-you-go top-ups start at **$3** (credits never expire). Optional 30-day usage-discount packages (**Developer** $20 / 2.5% off, **Growth** $50 / 5% off, **Scale** $200 / 10% off + priority) apply automatic percentage discounts across metered token charges.
+- **Reservations:** Before sending a request upstream, the gateway reserves enough credit for the output budget and conservative input bound. Most text routes use request-sized (`utf8`) input holds; `kimi-k3.1-pro` and requests containing images reserve against full context. A small `$0.10` balance therefore does not cover every model or image request.
+- **Settlement:** Verified token usage determines the final charge; unused reservation is released immediately on settlement.
+- **Programmatic balance checks:** Call `GET /v1/credits` or `GET /v1/key` with your application key to inspect `available_usd`, `reserved_usd`, `remaining_spend_limit_usd`, and active plan discount without making an inference call.
+- **Automatic hold release:** Failed requests without settled usage charge **$0** and are automatically released within **two minutes (120 seconds)** by the periodic billing sweep. Inspect actual state in account activity, and contact support with the `diagnostic_id` if a hold remains unexpectedly. A release policy is not permission to replay failed requests automatically.
 
-Server/provider failures without settled usage are eligible for automatic hold write-off after five minutes. Cleanup runs periodically; client cancellations are excluded. Inspect the actual state in account activity, and contact support if a hold remains unexpectedly. A release policy is not permission to replay failed requests automatically.
+Never send your full API key or account sign-in key in an issue. For support, provide the `diagnostic_id` (or `X-Request-ID`), UTC time, model, error code and whether it streamed, with private details redacted.
 
-Never send your full API key or account sign-in key in an issue. For support, provide the request ID, UTC time, model, error code and whether it streamed, with private details redacted.
-
-[Live billing documentation](https://uncensoredlabs.dev/docs/billing) · [Live error documentation](https://uncensoredlabs.dev/docs/errors)
+[Live billing documentation](https://uncensoredlabs.dev/docs/billing) · [Live error documentation](https://uncensoredlabs.dev/docs/errors) · [Pricing](https://uncensoredlabs.dev/pricing)

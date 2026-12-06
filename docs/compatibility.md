@@ -1,24 +1,32 @@
 # Compatibility and content handling
 
-## Supported public inference routes
+## Supported public API routes
 
-- `GET /v1/models`
-- `GET /v1/models/{id}`
-- `POST /v1/chat/completions` — JSON or SSE streaming
+Base URL: `https://uncensoredlabs.dev/v1` (machine-readable schema at [`https://uncensoredlabs.dev/openapi.json`](https://uncensoredlabs.dev/openapi.json)).
 
-Base URL: `https://uncensoredlabs.dev/v1`. Authenticate completions with `Authorization: Bearer YOUR_APPLICATION_API_KEY`.
+- `GET /v1/models` — Live catalog with pricing, capabilities, limits, and `reasoning_efforts`
+- `GET /v1/models/{id}` — Single model metadata
+- `GET /v1/credits` — Authenticated wallet balance, reserved hold, and available credit
+- `GET /v1/key` — Authenticated application key metadata, spend limit, remaining allowance, and active plan discount
+- `POST /v1/chat/completions` — OpenAI Chat Completions (JSON or SSE streaming)
+- `POST /v1/responses` — Stateless OpenAI Responses API (JSON or SSE streaming; compatible with OpenAI Codex CLI)
+- `POST /v1/messages` — Anthropic Messages API (JSON or SSE streaming; compatible with Claude Code)
 
-Use the OpenAI SDK's **Chat Completions** method. OpenAI-compatible here describes that protocol subset, not every endpoint or feature in OpenAI's product. Embeddings, image/audio generation, the Responses API and Anthropic Messages are not provided.
+Authenticate requests with `Authorization: Bearer YOUR_APPLICATION_API_KEY`. On `/v1/messages`, `x-api-key: YOUR_APPLICATION_API_KEY` is also accepted.
 
-Text messages and function tool calls are supported. Keep assistant tool calls and their corresponding tool results together in the message history. Validate model-generated tool arguments; a tool suggestion is not authorization to execute it.
+Embeddings and image/audio generation are not provided. Stateful server-side conversation storage (`store: true` / `previous_response_id`) is not supported because application servers do not store prompts or replies.
 
-Supply one output-limit field (`max_tokens` or `max_completion_tokens`). Unknown fields can be rejected. Supported fields and behavior are documented in the [live compatibility guide](https://uncensoredlabs.dev/docs/openai-compatibility). Requests have a 4 MiB serialized body ceiling and a ten-minute deadline in addition to model context and output limits.
+## Content, tools, vision and limits
+
+- **Text & tools:** Text messages, structured JSON outputs (`response_format`), reasoning controls (`reasoning_effort`), and function tool calls are supported. Keep assistant tool calls and their corresponding tool results together in the message history. Validate model-generated tool arguments; a tool suggestion is not authorization to execute it.
+- **Vision / images:** Eight of the nine catalog models accept image inputs (inline base64 PNG, JPEG, WebP, or GIF up to **5 MB** per image, or public HTTPS URLs). Models without `"images"` in `capabilities` (`glm-5.3-abliterated`) reject image requests with HTTP `400` without discarding images or reserving credit. Kimi K3.1 Pro models enforce a **10-image maximum per request** across the full message history and reject larger image counts with HTTP `400` before reserving credit.
+- **Request size & output limits:** Supply one output-limit field (`max_tokens` or `max_completion_tokens`). Unknown fields can be rejected. Supported fields and behavior are documented in the [live compatibility guide](https://uncensoredlabs.dev/docs/openai-compatibility). API requests have a **90 MiB** serialized body ceiling (browser Chat uses an **8 MiB** ceiling) and a **10-minute** overall request deadline in addition to model context and output limits.
 
 ## Privacy
 
-UncensoredLabs application servers do not store prompts or responses or use them for training. Optional saved Chat history stays in the browser when enabled. Account, usage, financial and security metadata are handled separately; this is not a promise of no metadata or anonymous access. Inference is processed by an upstream provider, so application content handling is not a blanket assertion about every provider's retention.
+UncensoredLabs application servers do not store prompts, model responses, or tool-call content, and never use customer data for training. Optional saved Chat history stays only in your browser (IndexedDB) when enabled. Account, usage, financial and security metadata are handled separately; this is not a promise of no metadata or anonymous access. Inference is processed by upstream compute providers, so application content handling is not a blanket assertion about every provider's retention.
 
-Read the current [privacy policy](https://uncensoredlabs.dev/privacy) before sending sensitive data. Keep credentials in environment variables or a secret manager and redact them from screenshots, logs and issues.
+Read the current [privacy policy](https://uncensoredlabs.dev/privacy) and [data retention policy](https://uncensoredlabs.dev/retention) before sending sensitive data. Keep credentials in environment variables or a secret manager and redact them from screenshots, logs and issues.
 
 ## Model behavior
 

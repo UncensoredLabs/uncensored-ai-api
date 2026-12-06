@@ -1,8 +1,8 @@
 # Quickstart
 
 1. [Create an account](https://uncensoredlabs.dev/signup?utm_source=github&utm_medium=guide&utm_campaign=uncensored-ai-api).
-2. Create an application API key in **Dashboard → API keys**. Keep it secret. Your account sign-in key is not an application API key.
-3. Check the available balance. Eligible trials receive $0.10, with verification required when repeat signals trigger. Paid top-ups start at $3.
+2. Create an application API key in **Dashboard → API keys**. Keep it secret. Your 16-digit account sign-in key is not an application API key.
+3. Check the available balance. Eligible new accounts receive **$0.10 in non-expiring trial credit**, with verification required when repeat signals trigger. Pay-as-you-go top-ups start at **$3** (credits never expire), and optional 30-day usage-discount packages are available on the [pricing page](https://uncensoredlabs.dev/pricing).
 4. Set the environment variable and run an example below.
 
 ## Configure the environment
@@ -19,7 +19,14 @@ PowerShell:
 $env:UNCENSOREDLABS_API_KEY = 'YOUR_APPLICATION_API_KEY'
 ```
 
-Use `https://uncensoredlabs.dev/v1` as the SDK base URL. It already includes `/v1`; do not append a second `/v1`. See [the current catalog](https://uncensoredlabs.dev/v1/models) for exact IDs.
+Use `https://uncensoredlabs.dev/v1` as the OpenAI SDK base URL (it already includes `/v1`; do not append a second `/v1`). For Anthropic SDKs / Claude Code, use `https://uncensoredlabs.dev` (the SDK appends `/v1/messages`). See [the current catalog](https://uncensoredlabs.dev/v1/models) for exact IDs.
+
+## Check your balance and key limits (free)
+
+```bash
+curl --fail-with-body https://uncensoredlabs.dev/v1/credits \
+  -H "Authorization: Bearer $UNCENSOREDLABS_API_KEY"
+```
 
 ## Python
 
@@ -31,7 +38,7 @@ python examples/chat.py
 python examples/stream.py
 ```
 
-The samples read `UNCENSOREDLABS_API_KEY`; optionally set `UNCENSOREDLABS_MODEL` to another catalog ID. Start with a small output budget before requesting the full model maximum.
+The samples read `UNCENSOREDLABS_API_KEY`; optionally set `UNCENSOREDLABS_MODEL` to another catalog ID (for example `qwen4-35b-a3b-abliterated` or `kimi-k3.1-pro-abliterated`). Start with a small output budget before requesting the full model maximum.
 
 ## TypeScript
 
@@ -46,13 +53,32 @@ npx tsx examples/stream.ts
 
 Never embed an API key in a browser bundle. A browser app should call your own server, which holds the credential. Direct API requests with an application key must not use dashboard session cookies.
 
-## cURL (macOS / Linux)
+## cURL — OpenAI Chat Completions (`/v1/chat/completions`)
 
 ```bash
 curl --fail-with-body https://uncensoredlabs.dev/v1/chat/completions \
   -H "Authorization: Bearer $UNCENSOREDLABS_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"deepseek-v4.1-flash-1017-abliterated","messages":[{"role":"user","content":"Explain the difference between authentication and authorization, with one bug example."}],"max_tokens":512}'
+```
+
+## cURL — Anthropic Messages (`/v1/messages`)
+
+```bash
+curl --fail-with-body https://uncensoredlabs.dev/v1/messages \
+  -H "x-api-key: $UNCENSOREDLABS_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"deepseek-v4.1-flash-1017-abliterated","max_tokens":512,"messages":[{"role":"user","content":"Explain authentication versus authorization."}]}'
+```
+
+## cURL — Stateless OpenAI Responses (`/v1/responses`)
+
+```bash
+curl --fail-with-body https://uncensoredlabs.dev/v1/responses \
+  -H "Authorization: Bearer $UNCENSOREDLABS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"deepseek-v4.1-flash-1017-abliterated","input":"Explain authentication versus authorization.","max_output_tokens":512}'
 ```
 
 ## PowerShell request
