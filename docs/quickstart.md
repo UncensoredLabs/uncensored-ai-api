@@ -1,8 +1,8 @@
 # Quickstart
 
-1. [Create an account](https://uncensoredlabs.dev/signup?utm_source=github&utm_medium=guide&utm_campaign=uncensored-ai-api).
+1. [Create an account](https://uncensoredlabs.dev/signup).
 2. Create an application API key in **Dashboard → API keys**. Keep it secret. Your 16-digit account sign-in key is not an application API key.
-3. Check the available balance. Eligible new accounts receive **$0.10 in non-expiring trial credit**, with verification required when repeat signals trigger. Pay-as-you-go top-ups start at **$3** (credits never expire), and optional 30-day usage-discount packages are available on the [pricing page](https://uncensoredlabs.dev/pricing).
+3. Check the available balance or verify your email for the `$0` free tier (`qwen4-35b-a3b-abliterated:free` and `mistral-5-nano-abliterated:free`). Eligible new accounts also receive **$0.10 in non-expiring trial credit**, with verification required when repeat signals trigger. Pay-as-you-go crypto top-ups start at **$3** (OxaPay) or **$6** (NOWPayments XMR; credits never expire), and optional 30-day usage-discount packages are available on the [pricing page](https://uncensoredlabs.dev/pricing).
 4. Set the environment variable and run an example below.
 
 ## Configure the environment
@@ -59,7 +59,7 @@ Never embed an API key in a browser bundle. A browser app should call your own s
 curl --fail-with-body https://uncensoredlabs.dev/v1/chat/completions \
   -H "Authorization: Bearer $UNCENSOREDLABS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"deepseek-v4.1-flash-1017-abliterated","messages":[{"role":"user","content":"Explain the difference between authentication and authorization, with one bug example."}],"max_tokens":512}'
+  -d '{"model":"deepseek-v4.1-flash-1214-abliterated","messages":[{"role":"user","content":"Explain the difference between authentication and authorization, with one bug example."}],"max_tokens":512}'
 ```
 
 ## cURL — Anthropic Messages (`/v1/messages`)
@@ -69,7 +69,7 @@ curl --fail-with-body https://uncensoredlabs.dev/v1/messages \
   -H "x-api-key: $UNCENSOREDLABS_API_KEY" \
   -H "anthropic-version: 2023-06-01" \
   -H "Content-Type: application/json" \
-  -d '{"model":"deepseek-v4.1-flash-1017-abliterated","max_tokens":512,"messages":[{"role":"user","content":"Explain authentication versus authorization."}]}'
+  -d '{"model":"deepseek-v4.1-flash-1214-abliterated","max_tokens":512,"messages":[{"role":"user","content":"Explain authentication versus authorization."}]}'
 ```
 
 ## cURL — Stateless OpenAI Responses (`/v1/responses`)
@@ -78,14 +78,14 @@ curl --fail-with-body https://uncensoredlabs.dev/v1/messages \
 curl --fail-with-body https://uncensoredlabs.dev/v1/responses \
   -H "Authorization: Bearer $UNCENSOREDLABS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"deepseek-v4.1-flash-1017-abliterated","input":"Explain authentication versus authorization.","max_output_tokens":512}'
+  -d '{"model":"deepseek-v4.1-flash-1214-abliterated","input":"Explain authentication versus authorization.","max_output_tokens":512}'
 ```
 
 ## PowerShell request
 
 ```powershell
 $body = @{
-  model = 'deepseek-v4.1-flash-1017-abliterated'
+  model = 'deepseek-v4.1-flash-1214-abliterated'
   messages = @(@{ role = 'user'; content = 'Explain authentication versus authorization.' })
   max_tokens = 512
 } | ConvertTo-Json -Depth 8

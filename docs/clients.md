@@ -7,12 +7,12 @@ Use these shared values:
 | Protocols | OpenAI **Chat Completions** (`/v1/chat/completions`), stateless **OpenAI Responses** (`/v1/responses`), and **Anthropic Messages** (`/v1/messages`) |
 | Base URL | `https://uncensoredlabs.dev/v1` (or `https://uncensoredlabs.dev` for Anthropic SDKs that append `/v1/messages`) |
 | Key | An application API key from Dashboard → API keys |
-| Example model ID | `deepseek-v4.1-flash-1017-abliterated` (or `qwen4-35b-a3b-abliterated`) |
-| Context | `1048576` (1M tokens across all catalog models) |
+| Example model ID | `deepseek-v4.1-flash-1214-abliterated` (or `qwen4-35b-a3b-abliterated:free`) |
+| Context | `1048576` (1M tokens across all catalog models; `262144` on `:free` tier) |
 | Initial output budget | `4096` (lower it for a small balance) |
-| Image input | Supported on 8 of 9 models (off on `glm-5.3-abliterated`; max 10 images/request on Kimi K3.1 Pro models) |
+| Image input | Supported on 9 of 10 models (off on `glm-5.3-abliterated`; base64 data URIs only on `qwen4-35b-a3b-abliterated` and `mistral-5-nano-abliterated`; max 32 images/req on `kimi-k3.1-pro-abliterated`, max 10/req on `kimi-k3.1-pro`) |
 
-Tool calling is listed for all nine models. Client support still depends on its version and protocol. These are independent integrations, not claims of partnership or certification. Start in a disposable project with manual approval for file writes and shell commands.
+Tool calling is listed for all ten models. Client support still depends on its version and protocol. These are independent integrations, not claims of partnership or certification. Start in a disposable project with manual approval for file writes and shell commands.
 
 ## Claude Code (Anthropic Messages `/v1/messages`)
 
@@ -21,8 +21,10 @@ Point Claude Code at UncensoredLabs by setting `ANTHROPIC_BASE_URL` and `ANTHROP
 ```bash
 export ANTHROPIC_BASE_URL="https://uncensoredlabs.dev"
 export ANTHROPIC_API_KEY="YOUR_APPLICATION_API_KEY"
-export ANTHROPIC_MODEL="deepseek-v4.1-flash-1017-abliterated"
-export ANTHROPIC_SMALL_FAST_MODEL="qwen4-35b-a3b-abliterated"
+export ANTHROPIC_MODEL="deepseek-v4.1-flash-1214-abliterated"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen4-35b-a3b-abliterated"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek-v4.1-flash-1214-abliterated"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="glm-5.4-abliterated"
 claude
 ```
 
@@ -34,7 +36,7 @@ Add UncensoredLabs as a custom provider in `~/.codex/config.toml` using `wire_ap
 
 ```toml
 model_provider = "uncensoredlabs"
-model = "deepseek-v4.1-flash-1017-abliterated"
+model = "deepseek-v4.1-flash-1214-abliterated"
 
 [model_providers.uncensoredlabs]
 name = "UncensoredLabs"
@@ -64,7 +66,7 @@ schema: v1
 models:
   - name: UncensoredLabs DeepSeek
     provider: openai
-    model: deepseek-v4.1-flash-1017-abliterated
+    model: deepseek-v4.1-flash-1214-abliterated
     apiBase: https://uncensoredlabs.dev/v1
     apiKey: ${{ secrets.UNCENSOREDLABS_API_KEY }}
     roles: [chat, edit, apply]
@@ -85,7 +87,7 @@ Set `UNCENSOREDLABS_API_KEY` in the environment that starts OpenCode, then merge
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "uncensoredlabs/deepseek-v4.1-flash-1017-abliterated",
+  "model": "uncensoredlabs/deepseek-v4.1-flash-1214-abliterated",
   "provider": {
     "uncensoredlabs": {
       "npm": "@ai-sdk/openai-compatible",
@@ -95,8 +97,8 @@ Set `UNCENSOREDLABS_API_KEY` in the environment that starts OpenCode, then merge
         "apiKey": "{env:UNCENSOREDLABS_API_KEY}"
       },
       "models": {
-        "deepseek-v4.1-flash-1017-abliterated": {
-          "name": "DeepSeek Flash 1017 Abliterated"
+        "deepseek-v4.1-flash-1214-abliterated": {
+          "name": "DeepSeek V4.1 Flash 1214 Abliterated"
         }
       }
     }
@@ -106,14 +108,19 @@ Set `UNCENSOREDLABS_API_KEY` in the environment that starts OpenCode, then merge
 
 OpenCode v2 has a different provider configuration; use the version-specific [UncensoredLabs OpenCode guide](https://uncensoredlabs.dev/docs/opencode) and [official provider documentation](https://opencode.ai/docs/providers/). Do not combine schemas from different major versions.
 
-## Chat frontends and other clients
+## Official plugins & other integrations
+
+Dedicated open-source plugins maintained under this organization:
+
+- [dify-plugin-uncensoredlabs](https://github.com/UncensoredLabs/dify-plugin-uncensoredlabs) — Official Dify model provider plugin for workflows, chatflows, and agents
+- [SillyTavern-UncensoredLabs](https://github.com/UncensoredLabs/SillyTavern-UncensoredLabs) — Official SillyTavern 1.20.0+ Custom Provider extension with `/v1/models` discovery
+- [inspect-uncensoredlabs](https://github.com/UncensoredLabs/inspect-uncensoredlabs) — Official UK AISI Inspect AI Model API extension (`uncensoredlabs/<model>`)
 
 Step-by-step setup guides are maintained on the live docs site:
 
-- [SillyTavern](https://uncensoredlabs.dev/docs/sillytavern) — Custom (OpenAI-compatible) Chat Completion endpoint
-- [Open WebUI](https://uncensoredlabs.dev/docs/open-webui) — External OpenAI-compatible connection with `reasoning_content` display
-- [LibreChat & TypingMind](https://uncensoredlabs.dev/docs/librechat) — Custom endpoint with automatic `/v1/models` discovery
-- [JanitorAI & custom proxies](https://uncensoredlabs.dev/docs/janitor-ai) — Proxy / custom OpenAI-compatible chat frontends
-- [DeepSeek Harness](https://uncensoredlabs.dev/docs/deepseek-harness) — Custom OpenAI Chat Completions provider
+- **Coding agents:** [Cursor](https://uncensoredlabs.dev/docs/cursor), [Roo Code](https://uncensoredlabs.dev/docs/roo-code), [Kilo Code](https://uncensoredlabs.dev/docs/kilo-code), [Aider](https://uncensoredlabs.dev/docs/aider), [DeepSeek Harness](https://uncensoredlabs.dev/docs/deepseek-harness)
+- **SDKs & gateways:** [OpenAI SDK](https://uncensoredlabs.dev/docs/openai-sdk), [Anthropic SDK](https://uncensoredlabs.dev/docs/anthropic-sdk), [LiteLLM](https://uncensoredlabs.dev/docs/litellm), [Vercel AI SDK](https://uncensoredlabs.dev/docs/vercel-ai-sdk), [LangChain](https://uncensoredlabs.dev/docs/langchain)
+- **Chat frontends:** [SillyTavern](https://uncensoredlabs.dev/docs/sillytavern), [Open WebUI](https://uncensoredlabs.dev/docs/open-webui), [LibreChat](https://uncensoredlabs.dev/docs/librechat), [LobeChat](https://uncensoredlabs.dev/docs/lobechat), [JanitorAI](https://uncensoredlabs.dev/docs/janitor-ai)
+- **Workflow & agent runtimes:** [n8n](https://uncensoredlabs.dev/docs/n8n), [OpenClaw](https://uncensoredlabs.dev/docs/openclaw)
 
 If a client receives HTTP `400`, inspect the returned `param` and `message` (and `diagnostic_id`) to see which unsupported field or limit triggered it. Do not blindly retry or strip tool history from a running conversation. See [compatibility](compatibility.md) and [errors](errors-and-billing.md).

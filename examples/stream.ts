@@ -8,7 +8,7 @@ const client = new OpenAI({ apiKey: process.env.UNCENSOREDLABS_API_KEY,
 let finished = false;
 try {
   const stream = await client.chat.completions.create({
-    model: process.env.UNCENSOREDLABS_MODEL ?? 'deepseek-v4.1-flash-1017-abliterated',
+    model: process.env.UNCENSOREDLABS_MODEL ?? 'deepseek-v4.1-flash-1214-abliterated',
     messages: [{ role: 'user', content: 'Describe a practical patch-review workflow for a security engineer.' }],
     max_tokens: 1024,
     stream: true,

@@ -5,6 +5,6 @@
 <rect x="48" y="46" width="48" height="48" fill="#f1f0ed"/><text x="72" y="78" text-anchor="middle" fill="#080808" font-family="monospace" font-size="28">{ }</text>
 <text x="114" y="78" fill="#f1f0ed" font-family="Arial, sans-serif" font-size="25" font-weight="700">UNCENSOREDLABS</text>
 <text x="48" y="180" fill="#f1f0ed" font-family="Arial, sans-serif" font-size="58" letter-spacing="-2">Uncensored models. One API.</text>
-<text x="48" y="231" fill="#aaa9a5" font-family="Arial, sans-serif" font-size="24">DeepSeek · Qwen · GLM · Kimi · MiniMax · Vision · OpenAI &amp; Anthropic APIs</text>
+<text x="48" y="231" fill="#aaa9a5" font-family="Arial, sans-serif" font-size="24">DeepSeek · GLM · Kimi · Qwen · Mistral · MiniMax · Vision · OpenAI &amp; Anthropic APIs</text>
 <path d="M48 284H1232" stroke="#333"/><text x="48" y="323" fill="#f1f0ed" font-family="monospace" font-size="20">uncensoredlabs.dev/v1</text><text x="1232" y="323" text-anchor="end" fill="#aaa9a5" font-family="Arial, sans-serif" font-size="18">Built in Switzerland</text>
 </svg>

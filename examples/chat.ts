@@ -11,7 +11,7 @@ const client = new OpenAI({
 
 try {
   const response = await client.chat.completions.create({
-    model: process.env.UNCENSOREDLABS_MODEL ?? 'deepseek-v4.1-flash-1017-abliterated',
+    model: process.env.UNCENSOREDLABS_MODEL ?? 'deepseek-v4.1-flash-1214-abliterated',
     messages: [{ role: 'user', content: 'Review an admin console that renders customer comments as HTML. Explain the trust boundary, exploit prerequisites and regression tests for its fix.' }],
     max_tokens: 1024,
   });

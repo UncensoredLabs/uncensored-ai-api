@@ -12,7 +12,7 @@ client = OpenAI(
 finished = False
 try:
     with client.chat.completions.create(
-        model=os.getenv("UNCENSOREDLABS_MODEL", "deepseek-v4.1-flash-1017-abliterated"),
+        model=os.getenv("UNCENSOREDLABS_MODEL", "deepseek-v4.1-flash-1214-abliterated"),
         messages=[{"role": "user", "content": "Describe a practical patch-review workflow for a security engineer."}],
         max_tokens=1024,
         stream=True,

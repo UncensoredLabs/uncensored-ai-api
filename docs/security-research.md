@@ -1,6 +1,6 @@
 # Security research workflows
 
-These are prompt ideas, not captured model responses or claims of benchmark superiority. Supply relevant code and scope from systems you are authorized to examine. Run them in [Chat](https://uncensoredlabs.dev/dashboard/chat?utm_source=github&utm_medium=guide&utm_campaign=uncensored-ai-api) or substitute them into an API sample.
+These are prompt ideas, not captured model responses or claims of benchmark superiority. Supply relevant code and scope from systems you are authorized to examine. Run them in [Chat](https://uncensoredlabs.dev/chat) or substitute them into an API sample.
 
 ## Web application attack-path review
 
